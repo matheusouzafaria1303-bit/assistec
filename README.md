@@ -41,6 +41,21 @@ Ed25519 bate com os vetores oficiais da RFC 8032.
 .venv\Scripts\python -m unittest discover -s assistec-desktop\testes -q
 ```
 
+## Licenciamento: desligado neste código
+
+A constante `CHAVE_PUBLICA` em
+[`assistec/licenca.py`](assistec-desktop/assistec/licenca.py) está vazia. Sem
+chave de emissor não há autoridade que licencie nada, e o sistema abre livre —
+tudo liberado, nada expira.
+
+O código do licenciamento está aqui por inteiro, e funciona: quem for revender
+gera o próprio par de chaves em Administração → Configurações e cola a metade
+pública nessa constante antes de gerar o executável. A partir daí o programa
+passa a exigir licença assinada por essa chave.
+
+A metade privada fica em `%LOCALAPPDATA%\AssisTecAdmin\emissor.chave` e não
+está — nem pode estar — neste repositório.
+
 ## Decisões que valem saber antes de mexer
 
 **Dinheiro é inteiro.** Todo valor circula em centavos (`int`), nunca em ponto

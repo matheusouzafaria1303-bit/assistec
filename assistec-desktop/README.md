@@ -758,6 +758,19 @@ assina as licenças.
 .venv\Scripts\python executar_admin.py
 ```
 
+### Este código abre livre
+
+A constante `CHAVE_PUBLICA`, em `assistec/licenca.py`, está **vazia neste
+repositório**. Sem chave de emissor não existe autoridade que licencie coisa
+alguma, e o sistema abre livre: quem baixou o projeto usa tudo, sem prazo e sem
+licença a informar.
+
+É a única resposta honesta para um código aberto. Pedir licença a um fornecedor
+que não existe deixaria o programa em somente leitura depois de quinze dias.
+
+O resto desta seção descreve o licenciamento para quem **vende** o AssisTec e
+gera a própria chave. Nada disso se aplica a quem só clonou o repositório.
+
 ### Como a licença funciona
 
 O sistema da loja roda em bancada, muitas vezes sem internet confiável. Por

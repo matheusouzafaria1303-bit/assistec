@@ -43,6 +43,7 @@ from .widgets import (
 
 #: Nome do par fundo/tinta de cada situação, resolvido ao pintar.
 CORES: dict[regras.Situacao, tuple[str, str]] = {
+    regras.Situacao.LIVRE: ("OK_FUNDO", "OK"),
     regras.Situacao.ATIVA: ("OK_FUNDO", "OK"),
     regras.Situacao.AVALIACAO: ("MARCA_FUNDO", "MARCA"),
     regras.Situacao.TOLERANCIA: ("ALERTA_FUNDO", "ALERTA"),
@@ -202,6 +203,8 @@ class PaginaLicenca(QWidget):
 
     @staticmethod
     def _prazo(estado: regras.Estado) -> str:
+        if estado.situacao is regras.Situacao.LIVRE:
+            return "sem prazo"
         if estado.situacao is regras.Situacao.ATIVA:
             return f"faltam {estado.dias_restantes} dia(s)"
         if estado.situacao is regras.Situacao.AVALIACAO:

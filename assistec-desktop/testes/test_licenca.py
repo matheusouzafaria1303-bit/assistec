@@ -79,6 +79,27 @@ class TestRecusas(BaseLicenca):
         with self.assertRaises(licenca.ErroDeLicenca):
             licenca.ler(self.emitir(), "")
 
+    def test_sem_emissor_o_programa_e_livre(self) -> None:
+        """Código aberto não tem fornecedor a quem pedir licença.
+
+        Sem esta regra, quem baixasse o projeto usaria quinze dias e o sistema
+        travaria em somente leitura esperando uma licença que ninguém emite.
+        """
+        estado = licenca.avaliar("", None, self.hoje, chave_publica="")
+
+        self.assertEqual(estado.situacao, licenca.Situacao.LIVRE)
+        self.assertTrue(estado.pode_gravar)
+        for recurso in licenca.Recurso:
+            self.assertTrue(estado.tem(recurso), recurso.rotulo)
+
+    def test_sem_emissor_nao_expira(self) -> None:
+        """Nem o prazo de avaliação se aplica: não há o que avaliar."""
+        muito_depois = self.hoje + timedelta(days=9999)
+        estado = licenca.avaliar("", self.hoje, muito_depois, chave_publica="")
+
+        self.assertEqual(estado.situacao, licenca.Situacao.LIVRE)
+        self.assertTrue(estado.pode_gravar)
+
 
 class TestAvaliacao(BaseLicenca):
     def test_sem_licenca_comeca_em_avaliacao(self) -> None:
@@ -192,7 +213,12 @@ class TestSituacoes(unittest.TestCase):
         gravam = {s for s in licenca.Situacao if s.pode_gravar}
         self.assertEqual(
             gravam,
-            {licenca.Situacao.AVALIACAO, licenca.Situacao.ATIVA, licenca.Situacao.TOLERANCIA},
+            {
+                licenca.Situacao.LIVRE,
+                licenca.Situacao.AVALIACAO,
+                licenca.Situacao.ATIVA,
+                licenca.Situacao.TOLERANCIA,
+            },
         )
 
     def test_os_enums_nao_herdam_str(self) -> None:

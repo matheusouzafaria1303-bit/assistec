@@ -44,9 +44,22 @@ DIAS_DE_AVALIACAO = 15
 #: com a loja cheia.
 TOLERANCIA_PADRAO = 7
 
-#: A chave pública do emissor, em hexadecimal. Trocar isto invalida todas as
-#: licenças já emitidas — é a raiz de confiança do sistema inteiro.
-CHAVE_PUBLICA = "75abeb0c2dbfebb50fe4f78bedab41a8a8f186a9700106076cb0bbf77f83d051"
+#: A chave pública de quem emite as licenças, em hexadecimal.
+#:
+#: **Vazia de propósito neste código.** Sem ela não existe autoridade que
+#: licencie coisa alguma, e o sistema abre livre: quem baixou o projeto usa
+#: tudo, sem prazo. É a única resposta honesta para um código aberto — pedir
+#: licença a um fornecedor que não existe deixaria o programa inútil em quinze
+#: dias.
+#:
+#: Quem vende o AssisTec gera o próprio par em Administração → Configurações e
+#: cola aqui a metade pública **antes** de gerar o executável que entrega às
+#: lojas. A partir daí o sistema passa a exigir licença assinada por essa
+#: chave, e só por ela.
+#:
+#: Trocar a chave depois invalida todas as licenças já emitidas: cada
+#: executável confere contra a chave com que foi publicado.
+CHAVE_PUBLICA = ""
 
 
 class Plano(Enum):
@@ -108,6 +121,8 @@ RECURSOS_DO_PLANO: dict[Plano, frozenset[Recurso]] = {
 class Situacao(Enum):
     """Em que pé está o direito de uso, hoje."""
 
+    #: Não há emissor publicado neste programa, então não há o que licenciar.
+    LIVRE = "LIVRE"
     AVALIACAO = "AVALIACAO"
     ATIVA = "ATIVA"
     TOLERANCIA = "TOLERANCIA"
@@ -129,6 +144,7 @@ class Situacao(Enum):
 
 
 ROTULO_SITUACAO: dict[Situacao, str] = {
+    Situacao.LIVRE: "Livre",
     Situacao.AVALIACAO: "Em avaliação",
     Situacao.ATIVA: "Ativa",
     Situacao.TOLERANCIA: "Vencida, dentro da tolerância",
@@ -137,7 +153,7 @@ ROTULO_SITUACAO: dict[Situacao, str] = {
     Situacao.SEM_LICENCA: "Sem licença",
 }
 
-LIBERADAS = frozenset({Situacao.AVALIACAO, Situacao.ATIVA, Situacao.TOLERANCIA})
+LIBERADAS = frozenset({Situacao.LIVRE, Situacao.AVALIACAO, Situacao.ATIVA, Situacao.TOLERANCIA})
 
 
 class ErroDeLicenca(ValueError):
@@ -206,7 +222,7 @@ class Estado:
         está comprando. Vencida, o recurso continua "contratado" — o que muda
         é que nada é gravado.
         """
-        if self.situacao is Situacao.AVALIACAO:
+        if self.situacao in (Situacao.LIVRE, Situacao.AVALIACAO):
             return True
         if self.licenca is None:
             return False
@@ -304,6 +320,19 @@ def avaliar(
     registrado, a avaliação começa hoje.
     """
     hoje = hoje or date.today()
+
+    # Sem emissor publicado não há autoridade que licencie: o programa é livre,
+    # e nem o prazo de avaliação faz sentido. Esta conferência vem antes de
+    # tudo porque é ela que decide se existe licenciamento neste executável.
+    chave = chave_publica if chave_publica is not None else CHAVE_PUBLICA
+    if not (chave or "").strip():
+        return Estado(
+            Situacao.LIVRE,
+            motivo=(
+                "Este programa foi publicado sem chave de emissor: não há licença "
+                "a informar, e nada expira."
+            ),
+        )
 
     if not (texto or "").strip():
         return _avaliacao(primeiro_uso, hoje)

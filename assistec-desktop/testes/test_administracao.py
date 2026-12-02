@@ -474,10 +474,38 @@ class TestDaAdministracaoAteALoja(BaseAdmin):
 
 
 class TestChavePublicaPublicada(unittest.TestCase):
-    def test_o_sistema_foi_publicado_com_uma_chave(self) -> None:
-        """Sem chave embutida, nenhuma licença vale — e a loja nunca sai da avaliação."""
-        self.assertTrue(regras.CHAVE_PUBLICA, "assistec/licenca.py está sem CHAVE_PUBLICA")
-        self.assertEqual(len(bytes.fromhex(regras.CHAVE_PUBLICA)), ed25519.TAMANHO_CHAVE)
+    def test_a_chave_publicada_e_vazia_ou_valida(self) -> None:
+        """Vazia o programa é livre; preenchida tem de ser uma chave de verdade.
+
+        O que não pode existir é o meio-termo: uma chave truncada ou com um
+        caractere trocado recusaria toda licença legítima, e a loja ficaria
+        em somente leitura sem ninguém entender por quê. O engano é fácil —
+        basta colar a chave pela metade da tela de Configurações.
+        """
+        chave = regras.CHAVE_PUBLICA.strip()
+        if not chave:
+            return
+
+        try:
+            bytes_da_chave = bytes.fromhex(chave)
+        except ValueError:
+            self.fail(f"CHAVE_PUBLICA não é hexadecimal: {chave[:16]}…")
+
+        self.assertEqual(
+            len(bytes_da_chave),
+            ed25519.TAMANHO_CHAVE,
+            f"CHAVE_PUBLICA tem {len(bytes_da_chave)} bytes; o esperado são "
+            f"{ed25519.TAMANHO_CHAVE}",
+        )
+
+    def test_sem_chave_publicada_o_sistema_abre_livre(self) -> None:
+        """Garantia do código aberto: sem emissor, nada expira."""
+        if regras.CHAVE_PUBLICA.strip():
+            self.skipTest("este executável foi publicado com chave de emissor")
+
+        estado = regras.avaliar("", None, HOJE)
+        self.assertEqual(estado.situacao, regras.Situacao.LIVRE)
+        self.assertTrue(estado.pode_gravar)
 
 
 if __name__ == "__main__":
