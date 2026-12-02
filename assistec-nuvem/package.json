@@ -1,0 +1,10 @@
+{
+  "name": "assistec-nuvem",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Entrega as licenças e os avisos de atualização que o AssisTec Administração publica. Não assina nada.",
+  "type": "module",
+  "dependencies": {
+    "@vercel/edge-config": "1.4.0"
+  }
+}

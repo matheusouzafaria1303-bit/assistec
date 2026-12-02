@@ -1,0 +1,2 @@
+# Bibliotecas necessárias para rodar o sistema
+PySide6-Essentials>=6.7

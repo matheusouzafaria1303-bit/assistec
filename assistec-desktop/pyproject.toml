@@ -1,0 +1,26 @@
+[project]
+name = "assistec"
+version = "1.0.0"
+description = "Sistema de gestão para loja de assistência técnica"
+requires-python = ">=3.11"
+dependencies = ["PySide6-Essentials>=6.7"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+ignore = [
+    # O sistema é de uma loja, em um fuso só: datas locais são intencionais.
+    "DTZ",
+    # Mensagens de exceção em português, escritas onde são levantadas.
+    "EM",
+    "RUF001",
+    "RUF002",
+    "RUF003",
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Os testes montam janelas e chamam métodos internos de propósito.
+"testes/*" = ["SLF001", "N802"]

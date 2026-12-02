@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f4c81" />
+    <title>Bancada — AssisTec</title>
+    <link rel="stylesheet" href="/estilo.css" />
+  </head>
+  <body>
+    <!-- Entrada: senha da oficina e quem está na bancada hoje. -->
+    <section id="tela-entrada" class="tela ativa">
+      <div class="cartao entrada">
+        <h1>Bancada</h1>
+        <p class="suave" id="nome-loja">Aplicativo do técnico</p>
+
+        <label class="campo">
+          <span>Senha da oficina</span>
+          <input id="senha" type="password" autocomplete="current-password" inputmode="text" />
+        </label>
+
+        <label class="campo" id="campo-tecnico" hidden>
+          <span>Quem está na bancada</span>
+          <select id="tecnico"></select>
+        </label>
+
+        <p class="aviso erro" id="erro-entrada" hidden></p>
+        <button class="principal grande" id="botao-entrar">Entrar</button>
+      </div>
+    </section>
+
+    <!-- Lista: a fila de trabalho. -->
+    <section id="tela-lista" class="tela">
+      <header class="topo">
+        <div>
+          <h1 id="titulo-lista">Bancada</h1>
+          <p class="suave" id="assinatura-tecnico"></p>
+        </div>
+        <button class="discreto" id="botao-sair" title="Trocar de técnico">Sair</button>
+      </header>
+
+      <nav class="filtros">
+        <button class="filtro ativo" data-filtro="bancada">Na bancada</button>
+        <button class="filtro" data-filtro="minhas">Minhas</button>
+        <button class="filtro" data-filtro="abertas">Todas abertas</button>
+      </nav>
+
+      <div id="lista-ordens" class="lista"></div>
+      <p class="vazio" id="lista-vazia" hidden>Nada por aqui.</p>
+    </section>
+
+    <!-- Ordem: o serviço em detalhe. -->
+    <section id="tela-ordem" class="tela">
+      <header class="topo">
+        <button class="discreto" id="botao-voltar">‹ Voltar</button>
+        <button class="discreto" id="botao-atualizar" title="Recarregar">Atualizar</button>
+      </header>
+
+      <div id="conteudo-ordem"></div>
+    </section>
+
+    <!-- Entrada de arquivo escondida: quem abre é o botão de cada momento. -->
+    <input
+      id="entrada-foto"
+      type="file"
+      accept="image/*"
+      capture="environment"
+      multiple
+      hidden
+    />
+
+    <div id="aviso-flutuante" class="flutuante" hidden></div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

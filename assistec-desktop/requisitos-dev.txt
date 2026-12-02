@@ -1,0 +1,4 @@
+# Ferramentas usadas no desenvolvimento
+-r requisitos.txt
+ruff>=0.6
+pyinstaller>=6.0

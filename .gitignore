@@ -1,0 +1,50 @@
+# Ambiente e artefatos de construção
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+
+# Saída do PyInstaller: os executáveis vão para o GitHub Releases, não para
+# dentro do repositório — cada pacote tem mais de 100 MB.
+dist/
+construcao/
+*.spec
+
+# Dados de loja. O banco, as fotos e as cópias ficam em %LOCALAPPDATA% e nunca
+# deveriam aparecer aqui; a regra existe para o caso de alguém copiar um banco
+# para dentro da pasta do projeto enquanto investiga um problema.
+*.db
+*.db-wal
+*.db-shm
+backups/
+fotos/
+
+# A chave que assina as licenças. Mora em %LOCALAPPDATA%\AssisTecAdmin e não
+# pode, em hipótese alguma, entrar em um repositório: quem tem este arquivo
+# emite licenças em nome do fornecedor.
+*.chave
+emissor.chave
+
+# Certificado digital A1 das lojas. Sobe direto para a Focus NFe e não é
+# guardado em lugar nenhum — esta regra é a rede de segurança.
+*.pfx
+*.p12
+
+# Variáveis de ambiente, tokens
+.env
+.env.*
+!.env.example
+
+# Node, por causa do assistec-nuvem
+node_modules/
+.vercel/
+
+# Sistema operacional e editores
+Thumbs.db
+desktop.ini
+.DS_Store
+.idea/
+.vscode/
+*.swp
